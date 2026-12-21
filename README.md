@@ -1,7 +1,5 @@
-# Stepverse
-if (Test-Path ".\stepverse\package.json") { Set-Location .\stepverse }
 
-$readme = @'
+
 # STEPVERSE
 
 > **"Your world moves when you do."**  
