@@ -1,0 +1,46 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    scroll-behavior: smooth;
+  }
+  .sv-font-lg { font-size: 112%; }
+  .sv-font-xl { font-size: 125%; }
+  .sv-reduced-motion *,
+  .sv-reduced-motion *::before,
+  .sv-reduced-motion *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .sv-high-contrast { filter: contrast(1.18); }
+}
+
+@keyframes floatSlow {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-6px); }
+}
+@keyframes floatReward {
+  0% { opacity: 0; transform: translateY(12px) scale(0.85); }
+  20% { opacity: 1; transform: translateY(0px) scale(1); }
+  100% { opacity: 0; transform: translateY(-48px) scale(1.06); }
+}
+@keyframes petBounce {
+  0%, 100% { transform: translateY(0) scale(1, 1); }
+  45% { transform: translateY(-10px) scale(0.97, 1.04); }
+  75% { transform: translateY(0) scale(1.03, 0.97); }
+}
+@keyframes chestShake {
+  0%, 100% { transform: rotate(0deg) scale(1); }
+  20% { transform: rotate(-6deg) scale(1.04); }
+  40% { transform: rotate(6deg) scale(1.06); }
+  60% { transform: rotate(-4deg) scale(1.04); }
+  80% { transform: rotate(4deg) scale(1.02); }
+}
+.animate-float-slow { animation: floatSlow 3.6s ease-in-out infinite; }
+.animate-float-reward { animation: floatReward 1.8s ease-out forwards; }
+.animate-pet-bounce { animation: petBounce 2.2s ease-in-out infinite; }
+.animate-chest-shake { animation: chestShake 0.65s ease-in-out; }
